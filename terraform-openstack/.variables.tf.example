@@ -1,0 +1,41 @@
+variable "image_name" {
+  default = "Debian 13 (LTS)"
+}
+
+variable "flavor_name_bastion" {
+  default = "Standard 2GB"
+}
+
+variable "flavor_name_controllers" {
+  default = "Small HD 4GB"
+}
+
+variable "flavor_name_workers" {
+  default = "Small HD 4GB"
+}
+
+variable "network_name" {
+  default = "private-network"
+}
+
+variable "network_name_public" {
+  default = "public-network"
+}
+
+variable "key_pair" {
+  default = "your keypair"
+}
+
+variable "instance_count_workers" {
+  default = 3
+}
+
+variable "instance_count_bastion" {
+  default = 1
+}
+
+variable "instance_count_controllers" {
+  default = 1
+}
+
+
