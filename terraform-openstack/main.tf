@@ -36,6 +36,7 @@ resource "openstack_compute_instance_v2" "bastion" {
   flavor_name     = var.flavor_name_bastion
   key_pair        = var.key_pair
   security_groups = [openstack_networking_secgroup_v2.ssh_access.name]
+  user_data       = file("${path.module}/cloud-init.yaml")
 
   network {
     name = var.network_name_public
@@ -54,6 +55,7 @@ resource "openstack_compute_instance_v2" "control_nodes" {
   flavor_name     = var.flavor_name_controllers
   key_pair        = var.key_pair
   security_groups = [openstack_networking_secgroup_v2.ssh_access.name]
+  user_data       = file("${path.module}/cloud-init.yaml")
 
   network {
     name = var.network_name
@@ -67,6 +69,7 @@ resource "openstack_compute_instance_v2" "worker_nodes" {
   flavor_name     = var.flavor_name_workers
   key_pair        = var.key_pair
   security_groups = [openstack_networking_secgroup_v2.ssh_access.name]
+  user_data       = file("${path.module}/cloud-init.yaml")
 
   network {
     name = var.network_name
