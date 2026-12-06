@@ -3,3 +3,4 @@ terraform-openstack/variables.tf
 terraform-openstack/terraform.tfstate
 terraform-openstack/.terraform.lock.hcl
 terraform-openstack/cloud-init.yaml
+terraform-openstack/terraform.tfstate.backup
