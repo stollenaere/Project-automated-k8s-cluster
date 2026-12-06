@@ -1,0 +1,10 @@
+#cloud-config
+users:
+  - default
+  - name: admin #choose your username
+    shell: /bin/bash
+    lock_passwd: true #dont allow login with passwd
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-rsa ...your-public-ssh-key...
+
