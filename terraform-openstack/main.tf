@@ -43,7 +43,8 @@ resource "openstack_compute_instance_v2" "bastion" {
   }
 
   network {
-    name = var.network_name
+    name        = var.network_name
+    fixed_ip_v4 = var.local_ip_bastion
   }
 
 }
@@ -58,7 +59,8 @@ resource "openstack_compute_instance_v2" "control_nodes" {
   user_data       = file("${path.module}/cloud-init.yaml")
 
   network {
-    name = var.network_name
+    name        = var.network_name
+    fixed_ip_v4 = var.local_ip_k8s_controller_plane
   }
 }
 
