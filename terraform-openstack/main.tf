@@ -74,7 +74,8 @@ resource "openstack_compute_instance_v2" "worker_nodes" {
   user_data       = file("${path.module}/cloud-init.yaml")
 
   network {
-    name = var.network_name
+    name        = var.network_name
+    fixed_ip_v4 = var.local_ips_k8s_workers[count.index]
   }
 }
 
