@@ -1,0 +1,16 @@
+#cloud-config
+users:
+  - default
+  - name: admin
+    shell: /bin/bash
+    lock_passwd: true #login met wachtwoord niet toestaan
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - <your public key> 
+package_update: true
+
+packages:
+  - ansible-core
+  - openssh-client
+  - python3
+  - python3-apt
