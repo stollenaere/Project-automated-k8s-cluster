@@ -36,7 +36,7 @@ resource "openstack_compute_instance_v2" "bastion" {
   flavor_name     = var.flavor_name_bastion
   key_pair        = var.key_pair
   security_groups = [openstack_networking_secgroup_v2.ssh_access.name]
-  user_data       = file("${path.module}/cloud-init.yaml")
+  user_data       = file("${path.module}/cloud-init-bastion.yaml")
 
   network {
     name = var.network_name_public
